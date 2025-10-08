@@ -81,12 +81,12 @@ docker run -d -p 6379:6379 redis:7-alpine
 
 3. Запустите Celery worker:
 ```bash
-uv run celery -A tasks worker --loglevel=info
+uv run celery -A flask_upscale_image.tasks worker --loglevel=info
 ```
 
 4. Запустите Flask приложение:
 ```bash
-uv run python app.py
+uv run python flask_upscale_image/app.py
 ```
 
 ### Docker Compose
@@ -138,19 +138,6 @@ curl -O http://localhost:5000/processed/filename.png
 - **OpenCV**: обработка изображений и ИИ модель EDSR
 - **Docker**: контейнеризация приложения
 
-## Структура проекта
-
-```
-├── app.py              # Flask приложение
-├── tasks.py            # Celery задачи
-├── upscale/
-│   ├── upscale.py      # Модуль апскейлинга
-│   └── EDSR_x2.pb      # ИИ модель
-├── test_app.py         # Тесты
-├── Dockerfile          # Docker образ
-├── docker-compose.yml  # Docker Compose конфигурация
-└── pyproject.toml      # Зависимости Python
-```
 
 ## Ограничения
 

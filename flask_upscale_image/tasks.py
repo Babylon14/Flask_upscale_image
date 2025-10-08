@@ -1,15 +1,16 @@
 import base64
 import uuid
 from celery import Celery
-from upscale.upscale import upscale_from_bytes
+from flask_upscale_image.upscale.upscale import upscale_from_bytes
+
 
 # Создаем экземпляр Celery
 celery_app = Celery('upscale_tasks')
 
 # Конфигурация Celery
 celery_app.conf.update(
-    broker_url='redis://redis:6379/0',
-    result_backend='redis://redis:6379/1',
+    broker_url='redis://localhost:6379/0',
+    result_backend='redis://localhost:6379/1',
     task_serializer='json',
     accept_content=['json'],
     result_serializer='json',
