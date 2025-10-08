@@ -1,12 +1,27 @@
 [project]
-name = "flask-upscale-image"
+name = "flask_upscale_image"
 version = "0.1.0"
-description = "Add your description here"
+description = "Flask service for image upscaling using AI model"
 readme = "README.md"
 requires-python = ">=3.13.3"
 dependencies = [
     "celery>=5.5.3",
+    "flask>=3.1.2",
     "numpy>=2.3.3",
     "opencv-contrib-python>=4.11.0.86",
     "redis>=6.4.0",
+    "pillow>=10.0.0",
+    "werkzeug>=3.0.0",
+    "requests>=2.32.5",
 ]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+    "pytest-flask>=1.2.0",
+    "pytest-celery>=0.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

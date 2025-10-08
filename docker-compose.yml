@@ -1,7 +1,34 @@
+version: '3.8'
+
 services:
   redis:
-    image: redis
+    image: redis:7-alpine
     ports:
       - "6379:6379"
+    volumes:
+      - redis_data:/data
 
-      
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - .:/app
+    command: uv run python app.py
+
+  worker:
+    build: .
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - .:/app
+    command: uv run celery -A tasks worker --loglevel=info
+
+volumes:
+  redis_data:
